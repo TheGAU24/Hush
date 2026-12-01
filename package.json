@@ -1,0 +1,14 @@
+{
+  "name": "hush",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "compression": "^1.7.5",
+    "express": "^5.0.1"
+  }
+}
