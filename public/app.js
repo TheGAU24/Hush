@@ -116,7 +116,7 @@ function authView() {
     const go = async () => {
       try { me = await api(reg ? '/register' : '/login', 'POST', { handle: h.value.trim(), name: nm.value.trim(), password: pw.value }); location.hash = '#/home'; render(); } catch (e) { err.textContent = e.message; }
     };
-    pw.onkeydown = (e) => e.key === 'Enter' && go();
+    pw.onkeydown = (e) => { if (e.key === 'Enter') go(); };
     box.replaceChildren($('h1', {}, 'hush'), $('p', {}, 'A quieter place to post. No ads, no trackers, no email needed.'), h, reg && nm, pw, err,
       $('button', { class: 'btn', onclick: go }, reg ? 'Create account' : 'Log in'),
       $('button', { class: 'link', onclick: () => { reg = !reg; draw(); } }, reg ? 'Have an account? Log in' : 'New here? Create an account'));
